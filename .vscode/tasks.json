@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}/backend", "env": { "PYTHONPATH": "${workspaceFolder}/backend/src" } },
+  "tasks": [
+    { "label": "1. Install backend (editable + dev)", "type": "shell", "command": "${command:python.interpreterPath} -m pip install -e \".[dev]\"", "problemMatcher": [] },
+    { "label": "2. Run all tests", "type": "shell", "command": "${command:python.interpreterPath} -m pytest -q -p no:cacheprovider", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Lint (ruff)", "type": "shell", "command": "${command:python.interpreterPath} -m ruff check src tests", "problemMatcher": [] },
+    { "label": "Golden evals", "type": "shell", "command": "${command:python.interpreterPath} ../evals/run_golden.py", "problemMatcher": [] },
+    { "label": "3. Reset local state (DB + files)", "type": "shell", "windows": { "command": "if (Test-Path advisorgro_dev.db) { Remove-Item advisorgro_dev.db }; if (Test-Path .objects) { Remove-Item -Recurse -Force .objects }; if (Test-Path ..\\.dev) { Remove-Item -Recurse -Force ..\\.dev }" }, "command": "rm -rf advisorgro_dev.db .objects ../.dev", "problemMatcher": [] },
+    { "label": "4. Seed dev data (prints tokens)", "type": "shell", "command": "${command:python.interpreterPath} ../scripts/seed_dev.py", "problemMatcher": [] },
+    { "label": "5. Start API (fake providers)", "type": "shell", "command": "${command:python.interpreterPath} -m uvicorn advisorgro.api.main:app_factory --factory --port 8000 --reload", "isBackground": true, "problemMatcher": [] },
+    { "label": "6. Smoke test (API must be running)", "type": "shell", "command": "${command:python.interpreterPath} ../scripts/smoke_test.py", "problemMatcher": [] },
+    { "label": "Run daily jobs once", "type": "shell", "command": "${command:python.interpreterPath} ../scripts/run_daily.py", "problemMatcher": [] },
+    { "label": "Serve website on :8081", "type": "shell", "command": "${command:python.interpreterPath} -m http.server 8081", "options": { "cwd": "${workspaceFolder}/website" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "Portal: install", "type": "shell", "command": "npm install", "options": { "cwd": "${workspaceFolder}/portal" }, "problemMatcher": [] },
+    { "label": "Portal: dev server :5173", "type": "shell", "command": "npm run dev", "options": { "cwd": "${workspaceFolder}/portal" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "Portal: typecheck + build", "type": "shell", "command": "npm run build", "options": { "cwd": "${workspaceFolder}/portal" }, "problemMatcher": [] }
+  ]
+}

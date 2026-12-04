@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API (fake providers) - debug",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["advisorgro.api.main:app_factory", "--factory", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend", "justMyCode": false,
+      "env": { "PYTHONPATH": "${workspaceFolder}/backend/src", "AG_ENV": "dev", "AG_USE_FAKES": "true" }
+    },
+    {
+      "name": "API (fake providers, 10 s Shield budget) - to see 'unverified' groups",
+      "type": "debugpy", "request": "launch", "module": "uvicorn",
+      "args": ["advisorgro.api.main:app_factory", "--factory", "--port", "8000"],
+      "cwd": "${workspaceFolder}/backend", "justMyCode": false,
+      "env": { "PYTHONPATH": "${workspaceFolder}/backend/src", "AG_ENV": "dev", "AG_USE_FAKES": "true", "AG_SHIELD_BUDGET_SECONDS": "10" }
+    },
+    {
+      "name": "Worker (event relay + daily tick)",
+      "type": "debugpy", "request": "launch", "module": "advisorgro.workflows.worker",
+      "cwd": "${workspaceFolder}/backend",
+      "env": { "PYTHONPATH": "${workspaceFolder}/backend/src", "AG_ENV": "dev", "AG_USE_FAKES": "true", "AG_INLINE_WORKER": "false" }
+    },
+    {
+      "name": "Pytest: current file",
+      "type": "debugpy", "request": "launch", "module": "pytest",
+      "args": ["${file}", "-q", "-x", "-p", "no:cacheprovider"],
+      "cwd": "${workspaceFolder}/backend", "justMyCode": false,
+      "env": { "PYTHONPATH": "${workspaceFolder}/backend/src" }
+    },
+    {
+      "name": "Smoke test",
+      "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/scripts/smoke_test.py",
+      "cwd": "${workspaceFolder}/backend", "env": { "PYTHONPATH": "${workspaceFolder}/backend/src" }
+    }
+  ]
+}

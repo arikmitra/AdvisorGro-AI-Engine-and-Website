@@ -1,0 +1,47 @@
+### Manual API requests for the REST Client extension (humao.rest-client). Run `Send Request` above each block.
+### Get tokens first:  cd backend ; python ../scripts/mint_token.py cco   (paste below). Approvals need a token minted in the last 5 minutes.
+@api = http://localhost:8000
+@cco = PASTE_CCO_TOKEN
+@marketing = PASTE_MARKETING_TOKEN
+@firm = PASTE_FIRM_ID_FROM_SEED_OUTPUT
+
+### Health
+GET {{api}}/readyz
+
+### Free audit (public). Use a new domain each time: one free audit per firm, ever.
+POST {{api}}/api/audit
+Content-Type: application/json
+
+{"website":"yourtest-firm.com","email":"you@yourtest-firm.com","area":"Austin, Texas","consent":true}
+
+### Dev only: everything the system "emailed" (contains report links)
+GET {{api}}/dev/outbox
+
+### Who am I
+GET {{api}}/v1/me
+Authorization: Bearer {{cco}}
+
+### Create a campaign (marketing)
+POST {{api}}/v1/campaigns
+Authorization: Bearer {{marketing}}
+Content-Type: application/json
+
+{"firm_id":"{{firm}}","offer_id":"retirement_readiness","platform":"google","monthly_budget_cents":300000,"budget_ceiling_cents":500000}
+
+### Submit for CCO review (replace CAMPAIGN_ID)
+POST {{api}}/v1/campaigns/CAMPAIGN_ID/submit
+Authorization: Bearer {{marketing}}
+Content-Type: application/json
+
+{}
+
+### CCO decision (replace CAMPAIGN_ID and content_hash from the submit response)
+POST {{api}}/v1/campaigns/CAMPAIGN_ID/decision
+Authorization: Bearer {{cco}}
+Content-Type: application/json
+
+{"version":1,"content_hash":"PASTE_HASH","decision":"approve","comment":"looks good"}
+
+### Activity log (hash-chained)
+GET {{api}}/v1/activity
+Authorization: Bearer {{cco}}

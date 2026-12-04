@@ -1,0 +1,14 @@
+{
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.cwd": "${workspaceFolder}/backend",
+  "python.testing.pytestArgs": ["tests", "-q", "-p", "no:cacheprovider"],
+  "python.analysis.extraPaths": ["${workspaceFolder}/backend/src"],
+  "python.terminal.activateEnvironment": true,
+  "[python]": { "editor.defaultFormatter": "charliermarsh.ruff", "editor.formatOnSave": false },
+  "files.exclude": { "**/__pycache__": true, "**/.pytest_cache": true, "**/.ruff_cache": true },
+  "search.exclude": { "**/node_modules": true, "backend/src/advisorgro/engine/shield/mvp": false },
+  "rest-client.environmentVariables": {
+    "$shared": { "api": "http://localhost:8000" }
+  }
+}

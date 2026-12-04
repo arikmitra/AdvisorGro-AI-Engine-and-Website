@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "humao.rest-client",
+    "alexcvzz.vscode-sqlite",
+    "dbaeumer.vscode-eslint"
+  ]
+}
