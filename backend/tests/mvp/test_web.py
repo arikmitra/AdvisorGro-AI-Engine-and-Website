@@ -59,7 +59,9 @@ def test_fetch_ok_and_404():
 
 def test_connection_refused_is_not_transient():
     s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
-    p = fetch_page(f"http://127.0.0.1:{port}/", timeout=2)
+    # Windows retries SYNs to a closed port for ~2s before reporting "refused", so a 2s
+    # timeout races it and surfaces as "timed out" (transient). Give it headroom.
+    p = fetch_page(f"http://127.0.0.1:{port}/", timeout=10)
     assert not p.ok and not p.transient and "refused" in p.error
 
 
